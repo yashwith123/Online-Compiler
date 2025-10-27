@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CodePlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Optional: Keep the dark background consistent with your app */
+        body { background-color: #0d1117; color: #c9d1d9; }
+    </style>
+</head>
+<body>
+
+<div class="max-w-6xl mx-auto p-6 mt-10">
+    <h1 class="text-4xl font-extrabold mb-10 text-white">
+        Welcome Back !
+    </h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg border-t-4 border-green-500">
+            <p class="text-sm text-gray-400">Total Compilations</p>
+            <p class="text-3xl font-bold mt-1">1,245</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg border-t-4 border-blue-500">
+            <p class="text-sm text-gray-400">Saved Snippets</p>
+            <p class="text-3xl font-bold mt-1">42</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg border-t-4 border-yellow-500">
+            <p class="text-sm text-gray-400">Last Active</p>
+            <p class="text-3xl font-bold mt-1">Today</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg border-t-4 border-red-500">
+            <p class="text-sm text-gray-400">Hours Coded</p>
+            <p class="text-3xl font-bold mt-1">158.5</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-gray-800 p-6 rounded-lg shadow-xl">
+            <h2 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">Recent Code Activity</h2>
+            
+            <ul class="space-y-3">
+                <li class="p-3 bg-gray-700 rounded-md hover:bg-gray-600 transition duration-150 cursor-pointer flex justify-between items-center">
+                    <div>
+                        <span class="font-medium text-lg text-green-400">Binary Search Algorithm</span>
+                        <p class="text-sm text-gray-400">Language: JavaScript - Compiled 5 minutes ago</p>
+                    </div>
+                    <a href="#" class="text-blue-400 hover:text-blue-300">Open</a>
+                </li>
+                <li class="p-3 bg-gray-700 rounded-md hover:bg-gray-600 transition duration-150 cursor-pointer flex justify-between items-center">
+                    <div>
+                        <span class="font-medium text-lg text-green-400">Python Web Scraper Test</span>
+                        <p class="text-sm text-gray-400">Language: Python - Compiled 2 hours ago</p>
+                    </div>
+                    <a href="#" class="text-blue-400 hover:text-blue-300">Open</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="lg:col-span-1 bg-gray-800 p-6 rounded-lg shadow-xl">
+            <h2 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">Quick Actions</h2>
+            <div class="space-y-4">
+                <a href="/compiler" class="block w-full text-center py-3 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition duration-150">
+                    Start New Code
+                </a>
+                <a href="/profile.html" class="block w-full text-center py-3 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-600 transition duration-150">
+                    View Profile Settings
+                </a>
+                <a href="/snippets" class="block w-full text-center py-3 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-600 transition duration-150">
+                    Manage Saved Snippets
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodePlay Online Compiler</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Monaco Editor Loader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        'roboto-mono': ['Roboto Mono', 'monospace'],
+                        'fira-code': ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 text-gray-900 font-sans text-lg light">
+ <nav class="flex items-center justify-between px-6 py-3 bg-gray-800 text-white">
+  <!-- Left: Logo -->
+  <h1 class="text-2xl font-bold text-green-500">
+    CodePlay <span class="text-gray-300 text-lg">Online Compiler</span>
+  </h1>
+
+  <!-- Center: Navigation Links -->
+  <div class="flex space-x-6">
+    <a href="#" onclick="openLangModal()" id="openLanguageModal" class="hover:text-green-400 cursor-pointer">Languages</a>
+    <a href="#" onclick="openSettingsModal()" class="hover:text-green-400 cursor-pointer">Settings</a>
+    <a href="#" onclick="openHelpModal()" class="hover:text-green-400 cursor-pointer">Help</a>
+  </div>
+
+  <!-- Right: Sign In / Profile -->
+  <div class="flex items-center space-x-4">
+    <!-- Sign In Button -->
+    <button id="signInBtn" class="bg-blue-500 hover:bg-blue-600 px-4 py-1 rounded-full">
+      Sign In
+    </button>
+
+    <!-- Profile Icon + Dropdown -->
+    <div id="profileContainer" class="relative">
+      <div id="profileIcon"
+           class="hidden w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold cursor-pointer">
+        U
+      </div>
+
+      <!-- Dropdown Menu -->
+      <div id="profileDropdown"
+     class="hidden absolute right-0 mt-2 w-44 bg-gray-800 text-gray-200 rounded-lg shadow-lg border border-gray-700">
+  <a href="profile.html"
+     class="block px-4 py-2 hover:bg-gray-700 hover:text-green-400 rounded-t-lg">Profile</a>
+  <a href="dashboard.html"
+       class="block px-4 py-2 hover:bg-gray-700 hover:text-green-400">Dashboard</a>
+  <a href="#" id="logoutBtn"
+     class="block px-4 py-2 hover:bg-gray-700 hover:text-red-400 rounded-b-lg">Logout</a>
+</div>
+
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+<!-- Language Selection Modal -->
+<div id="langModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-50">
+  <div class="bg-gray-800 p-6 rounded-lg w-[400px] relative">
+    <!-- Close Button -->
+    <button onclick="closeLangModal()" class="absolute top-2 right-2 text-gray-400 hover:text-white">✕</button>
+    
+    
+    
+    <!-- Language Grid -->
+    <div class="grid grid-cols-3 gap-3 ">
+      <button onclick="selectLang('JavaScript')" class="bg-gray-900 text-yellow-400 p-3 rounded-lg hover:bg-gray-700">
+        JS<br><span class="text-sm text-gray-300">JavaScript</span>
+      </button>
+      <button onclick="selectLang('Python')" class="bg-gray-900 text-blue-400 p-3 rounded-lg hover:bg-gray-700">
+        PY<br><span class="text-sm text-gray-300">Python</span>
+      </button>
+      <button onclick="selectLang('Java')" class="bg-gray-900 text-blue-300 p-3 rounded-lg hover:bg-gray-700">
+        JA<br><span class="text-sm text-gray-300">Java</span>
+      </button>
+      <button onclick="selectLang('C++')" class="bg-gray-900 text-cyan-300 p-3 rounded-lg hover:bg-gray-700">
+        C++<br><span class="text-sm text-gray-300">C++</span>
+      </button>
+      <button onclick="selectLang('C')" class="bg-gray-900 text-gray-200 p-3 rounded-lg hover:bg-gray-700">
+        C<br><span class="text-sm text-gray-300">C</span>
+      </button>
+      <button onclick="selectLang('HTML')" class="bg-gray-900 text-red-400 p-3 rounded-lg hover:bg-gray-700">
+        HTML<br><span class="text-sm text-gray-300">HTML</span>
+      </button>
+      <button onclick="selectLang('C#')" class="bg-gray-900 text-green-400 p-3 rounded-lg hover:bg-gray-700">
+        C#<br><span class="text-sm text-gray-300">C#</span>
+      </button>
+      <button onclick="selectLang('Go')" class="bg-gray-900 text-blue-400 p-3 rounded-lg hover:bg-gray-700">
+        Go<br><span class="text-sm text-gray-300">Go</span>
+      </button>
+      <button onclick="selectLang('Rust')" class="bg-gray-900 text-orange-400 p-3 rounded-lg hover:bg-gray-700">
+        RS<br><span class="text-sm text-gray-300">Rust</span>
+      </button>
+      <button onclick="selectLang('PHP')" class="bg-gray-900 text-purple-400 p-3 rounded-lg hover:bg-gray-700">
+        PHP<br><span class="text-sm text-gray-300">PHP</span>
+      </button>
+      <button onclick="selectLang('Ruby')" class="bg-gray-900 text-pink-400 p-3 rounded-lg hover:bg-gray-700">
+        RB<br><span class="text-sm text-gray-300">Ruby</span>
+      </button>
+      <button onclick="selectLang('Kotlin')" class="bg-gray-900 text-indigo-400 p-3 rounded-lg hover:bg-gray-700">
+        KO<br><span class="text-sm text-gray-300">Kotlin</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- The settings modal, hidden by default -->
+    <div id="settingsModal" class="fixed inset-0 hidden z-50 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4">
+        <div class="relative w-full max-w-lg p-6 bg-gray-800 rounded-lg shadow-lg">
+            
+            <!-- Close button in the top right corner -->
+            <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-white hover:text-red-500 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <div class="flex items-center space-x-2 text-green-400 mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.941 3.31.829 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.941 1.543-.829 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.941-3.31-.829-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.941-1.543.829-3.31 2.37-2.37.525.297 1.15.541 1.83.743a4 4 0 001.698-.242" />
+                </svg>
+                <h2 class="text-xl font-semibold">Settings</h2>
+            </div>
+            
+            <div class="mt-6 space-y-6 text-white">
+                <div>
+                    <h3 class="text-lg text-green-400">Theme</h3>
+                    <div class="flex mt-2 space-x-2">
+                        <button class="theme-btn px-4 py-2 text-sm text-white bg-gray-700 border border-gray-600 rounded-md hover:bg-gray-800 transition-colors" data-theme="dark">Dark</button>
+                        <button class="theme-btn px-4 py-2 text-sm text-white bg-transparent border border-gray-600 rounded-md hover:bg-gray-800 transition-colors" data-theme="light">Light</button>
+                        <button class="theme-btn px-4 py-2 text-sm text-white bg-transparent border border-gray-600 rounded-md hover:bg-gray-800 transition-colors" data-theme="high-contrast">High Contrast</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg text-green-400">Font Size</h3>
+                    <select id="fontSizeSelect" class="block w-full px-4 py-2 mt-2 text-white bg-gray-700 border border-gray-600 rounded-md focus:ring-green-500 focus:border-green-500">
+                        <option value="14px">Small</option>
+                        <option value="16px">Medium</option>
+                        <option value="18px">Large</option>
+                    </select>
+                </div>
+
+                <div>
+                    <h3 class="text-lg text-green-400">Font Family</h3>
+                    <select id="fontFamilySelect" class="block w-full px-4 py-2 mt-2 text-white bg-gray-700 border border-gray-600 rounded-md focus:ring-green-500 focus:border-green-500">
+                        <option value="Inter, sans-serif">Inter</option>
+                        <option value="Roboto Mono, monospace">Roboto Mono</option>
+                        <option value="Fira Code, monospace">Fira Code</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                    <span class="text-white">Auto Save</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input id="autoSaveToggle" type="checkbox" value="" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-200 rounded-full peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Help Modal -->
+<div id="helpModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+    <div class="w-full max-w-sm p-5 bg-gray-900 border border-gray-700 rounded-lg shadow-2xl">
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-gray-700">
+            <h2 class="text-xl font-bold text-white">Help</h2>
+            <button onclick="document.getElementById('helpModal').classList.add('hidden')" class="text-gray-400 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="mt-4 space-y-4 text-white">
+            <!-- Getting Started -->
+            <div>
+                <h3 class="text-base font-semibold text-green-400">Getting Started</h3>
+                <p class="mt-1 text-sm text-gray-300">Welcome to CodePlay! To get started, simply type your code into the editor. Select a language from the "Languages" menu, and click "Run Code" to compile and execute your program. Output and errors will appear in the panels on the right.</p>
+            </div>
+
+            <!-- Supported Languages -->
+            <div>
+                <h3 class="text-base font-semibold text-green-400">Supported Languages</h3>
+                <div class="flex flex-wrap gap-1 mt-1">
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">JavaScript</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">Python</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">Java</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">C++</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">C</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">HTML</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">C#</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">Go</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">Rust</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">PHP</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">Ruby</span>
+                    <span class="px-2 py-0.5 text-xs bg-gray-700 rounded-full text-gray-300">Kotlin</span>
+                </div>
+            </div>
+
+            <!-- Keyboard Shortcuts -->
+            <div>
+                <h3 class="text-base font-semibold text-green-400">Keyboard Shortcuts</h3>
+                <div class="mt-1 space-y-1 text-xs text-gray-300">
+                    <div class="flex justify-between"><span>Run Code</span><span class="px-1.5 py-0.5 bg-gray-700 rounded-md">Ctrl + R</span></div>
+                    <div class="flex justify-between"><span>Find</span><span class="px-1.5 py-0.5 bg-gray-700 rounded-md">Ctrl + F</span></div>
+                    <div class="flex justify-between"><span>Replace</span><span class="px-1.5 py-0.5 bg-gray-700 rounded-md">Ctrl + H</span></div>
+                    <div class="flex justify-between"><span>Go to Line</span><span class="px-1.5 py-0.5 bg-gray-700 rounded-md">Ctrl + G</span></div>
+                    <div class="flex justify-between"><span>Undo</span><span class="px-1.5 py-0.5 bg-gray-700 rounded-md">Ctrl + Z</span></div>
+                    <div class="flex justify-between"><span>Redo</span><span class="px-1.5 py-0.5 bg-gray-700 rounded-md">Ctrl + Y</span></div>
+                </div>
+            </div>
+
+            <!-- Contact & Feedback -->
+            <div>
+                <h3 class="text-base font-semibold text-green-400">Contact & Feedback</h3>
+                <p class="mt-1 text-sm text-gray-300">We value your feedback! For support, bug reports, or suggestions, please contact us at <a href="mailto:support@codeplay.com" class="text-green-400 hover:underline">support@codeplay.com</a>. You can also join our community on <a href="#" class="text-green-400 hover:underline">GitHub</a> or <a href="#" class="text-green-400 hover:underline">Discord</a> to connect with other users and the development team.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Auth Modal -->
+<div id="authModal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[9999]">
+  <div class="bg-gray-900 text-white rounded-2xl shadow-xl p-8 w-96">
+    
+    <!-- Sign In Form -->
+    <div id="signInForm">
+      <h2 class="text-2xl font-bold text-center mb-6">Welcome Back</h2>
+      <input type="email" id="loginEmail" placeholder="Email" 
+             class="w-full bg-gray-800 border border-gray-700 p-3 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <input type="password" id="loginPassword" placeholder="Password" 
+             class="w-full bg-gray-800 border border-gray-700 p-3 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <button class="w-full bg-blue-600 hover:bg-blue-700 transition rounded-lg py-2 font-semibold">
+        Sign In
+      </button>
+      <p class="text-sm mt-4 text-gray-400 text-center">
+        Don’t have an account? 
+        <a href="#" id="goToSignUp" class="text-blue-400 hover:underline">Sign Up</a>
+      </p>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signUpForm" class="hidden">
+      <h2 class="text-2xl font-bold text-center mb-6">Create Account</h2>
+      <input type="text" id="signupName" placeholder="Full Name" 
+             class="w-full bg-gray-800 border border-gray-700 p-3 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
+      <input type="email" id="signupEmail" placeholder="Email" 
+             class="w-full bg-gray-800 border border-gray-700 p-3 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
+      <input type="password" id="signupPassword" placeholder="Password" 
+             class="w-full bg-gray-800 border border-gray-700 p-3 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-green-500" />
+      <button class="w-full bg-green-600 hover:bg-green-700 transition rounded-lg py-2 font-semibold">
+        Sign Up
+      </button>
+      <p class="text-sm mt-4 text-gray-400 text-center">
+        Already have an account? 
+        <a href="#" id="goToSignIn" class="text-blue-400 hover:underline">Sign In</a>
+      </p>
+    </div>
+
+    <!-- Close Button -->
+    <button id="closeModal" class="mt-5 block mx-auto text-gray-400 hover:text-red-400">
+      Cancel
+    </button>
+  </div>
+</div>>
+  <!-- Main Container -->
+  <div class="flex h-[565px]">
+    <!-- Code Editor Section -->
+    <!-- Editor Section -->
+<div class="w-1/2 p-4">
+  <div class="bg-gray-800 rounded-lg h-[532px] flex flex-col">
+    <div class="p-2 text-gray-300 border-b border-gray-700">
+      Editor <span class="float-right text-sm">Language: <span id="lang">JavaScript</span></span>
+    </div>
+    <!-- Monaco Editor will load here -->
+    <div id="editor" class="flex-1 rounded-b-lg" contenteditable="true"></div>
+  </div>
+</div>
+
+
+    <!-- Output Section -->
+    <div class="w-1/2 p-4">
+      <div class="bg-gray-800 rounded-lg h-full flex flex-col">
+       <!-- Tabs -->
+<div class="flex space-x-2 border-b border-gray-700 p-2">
+  <button class="tab-btn active bg-green-600 text-white px-4 py-2 rounded-md" data-tab="output">Output</button>
+  <button class="tab-btn bg-gray-700 text-gray-200 hover:bg-gray-600 px-4 py-2 rounded-md" data-tab="input">Input</button>
+  <button class="tab-btn bg-gray-700 text-gray-200 hover:bg-gray-600 px-4 py-2 rounded-md" data-tab="errors">Errors</button>
+</div>
+
+<!-- Tab Contents -->
+<div class="flex-1 p-4 overflow-auto">
+  <div id="output" class="tab-content text-red-500" >Welcome to the CodePlay compiler!<br>Click "Run Code" to see your program's output here.</div>
+  <div id="input" class="tab-content hidden"><textarea id="inputArea" class="w-full h-full bg-gray-900 text-white p-2"></textarea></div>
+  <div id="errors" class="tab-content hidden text-red-500">No errors yet.</div>
+</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="flex justify-end space-x-4 px-6 py-3 bg-gray-800">
+    <button  id="runBtn" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg">Run Code</button>
+    <button id="resetBtn" class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg">Reset</button>
+  </div>
+<script>
+  // async function runCode() {
+  //   const code = document.getElementById("editor").innerText;  // editor text
+  //   const language = document.getElementById("lang").innerText; // selected lang
+  //   const input = document.querySelector("#input textarea").value; // optional stdin
+
+  //   try {
+  //     const response = await fetch("http://localhost:3000/run", {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({ language, code, input }),
+  //     });
+
+  //     const result = await response.json();
+
+  //     // Show output
+  //     if (result.error) {
+  //       document.getElementById("errors").textContent = result.error;
+  //       document.getElementById("output").textContent = "";
+  //     } else {
+  //       document.getElementById("output").textContent = result.stdout || "No output";
+  //       document.getElementById("errors").textContent = result.stderr || "No errors";
+  //     }
+  //   } catch (err) {
+  //     document.getElementById("errors").textContent = "Server error: " + err.message;
+  //   }
+  // }
+
+  // Switch between tabs (Output, Input, Errors)
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active", "bg-green-600", "text-white"));
+      btn.classList.add("active", "bg-green-600", "text-white");
+
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.add("hidden"));
+      document.getElementById(btn.dataset.tab).classList.remove("hidden");
+    });
+  });
+
+  // Language Selection from Modal
+  function selectLang(lang) {
+    document.getElementById("lang").innerText = lang;
+    closeLangModal();
+  }
+
+  // Modal functions
+  function openLangModal() { document.getElementById("langModal").classList.remove("hidden"); }
+  function closeLangModal() { document.getElementById("langModal").classList.add("hidden"); }
+  function openSettingsModal() { document.getElementById("settingsModal").classList.remove("hidden"); }
+  function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
+  function openHelpModal() { document.getElementById("helpModal").classList.remove("hidden"); }
+
+
+//show  tab
+
+</script>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - CodePlay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0d1117; color: #c9d1d9; }
+  </style>
+</head>
+<body class="flex justify-center items-start min-h-screen p-8">
+
+  <!-- Profile View -->
+  <div id="profileView" class="max-w-4xl w-full p-6 bg-gray-800 rounded-lg shadow-lg">
+    <h1 class="text-3xl font-bold mb-4 text-green-400 border-b border-gray-700 pb-2">
+      User Profile
+    </h1>
+
+    <p class="text-sm mb-6">
+      <span class="font-semibold text-white">Your User ID:</span> 
+      <span id="userId" class="text-gray-400">07249131152110861173</span>
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Avatar -->
+      <div class="md:col-span-1 flex flex-col items-center">
+        <div class="w-32 h-32 rounded-full border-4 border-green-400 flex items-center justify-center text-gray-500">
+          User Avatar
+        </div>
+        <span class="text-xl font-semibold mt-3">New User</span>
+        <span class="text-sm text-gray-400">Joined October 3, 2025</span>
+
+        <button onclick="toggleEdit(true)"
+          class="mt-6 px-5 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg">
+          Edit Profile
+        </button>
+      </div>
+
+      <!-- Info -->
+      <div class="md:col-span-2 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-400">Email Address</label>
+          <p class="text-lg font-semibold">anonymous@codeplay.com</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-400">Primary Language</label>
+          <p class="text-lg font-semibold">None Set</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-400">Total Compilations Run</label>
+          <p class="text-lg font-semibold">0</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-400">Internal Firestore Document ID</label>
+          <p class="text-xs text-gray-500">artifacts/c_16c5a72628e22207_profile.html...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Form -->
+  <div id="editProfile" class="hidden max-w-lg w-full p-6 bg-gray-800 rounded-lg shadow-lg">
+    <h2 class="text-2xl font-bold text-green-400 mb-4 border-b border-gray-700 pb-2">
+      Edit Profile
+    </h2>
+
+    <!-- Basic Info -->
+    <h3 class="text-lg font-semibold text-green-300 mb-2">Basic Info</h3>
+    <form class="space-y-4">
+      <div>
+        <label class="block text-sm mb-1">Full Name</label>
+        <input type="text" value="New User" class="w-full p-2 bg-gray-900 rounded border border-gray-700">
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Upload Profile Picture (JPG/PNG)</label>
+        <input type="file" accept="image/*" class="block w-full text-sm text-gray-300">
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Primary Language</label>
+        <input type="text" placeholder="e.g. JavaScript" class="w-full p-2 bg-gray-900 rounded border border-gray-700">
+      </div>
+
+      <!-- Password Change -->
+      <h3 class="text-lg font-semibold text-red-400 mt-6 mb-2">Change Password</h3>
+      <p class="text-xs text-gray-400 mb-3">
+        Note: Changing the password requires you to be signed in with Email/Password.
+      </p>
+      <div>
+        <label class="block text-sm mb-1">Current Password</label>
+        <input type="password" placeholder="Enter current password"
+               class="w-full p-2 bg-gray-900 rounded border border-gray-700">
+      </div>
+      <div>
+        <label class="block text-sm mb-1">New Password (Min 6 characters)</label>
+        <input type="password" placeholder="Enter new password"
+               class="w-full p-2 bg-gray-900 rounded border border-gray-700">
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-between pt-4">
+        <button type="button" onclick="toggleEdit(false)" 
+          class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded text-white">
+          Cancel
+        </button>
+        <button type="submit"
+          class="px-4 py-2 bg-green-600 hover:bg-green-700 rounded text-white">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleEdit(show) {
+      document.getElementById("profileView").classList.toggle("hidden", show);
+      document.getElementById("editProfile").classList.toggle("hidden", !show);
+    }
+  </script>
+</body>
+</html>
